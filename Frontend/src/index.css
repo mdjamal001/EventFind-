@@ -1,0 +1,55 @@
+@import "tailwindcss";
+@plugin '@tailwindcss/forms';
+@custom-variant darkMode (&:where(.darkMode, .darkMode *));
+
+html,body{
+  margin: 0;
+  padding: 0;
+}
+ body::-webkit-scrollbar {
+  width: 0px;
+  display: none; /* Hide scrollbar for WebKit browsers */
+} 
+
+:root{
+  --accentColor:#8000ff;
+  --primaryColor:#8B5CF6;
+  --secondaryColor:#E9D5FF;
+  --tertiaryColor: #efefef;
+  --exColor:#88ff00;
+  --bg:white;
+  --bg-back:#fdfefe;
+  --fg:#2c2c2c;
+}
+.darkMode{
+  --bg:#0d1421;
+  --bg-back: #252525;
+  --fg:white;
+}
+.react-dropdown-select-option {
+  background-color: #8000ff80 !important;
+  color: white !important;
+  border-radius: 6px !important;
+}
+.react-dropdown-select-option-remove {
+  color: white !important;
+}
+.react-dropdown-select-dropdown {
+  background: var(--bg) !important;
+  border-radius: 10px !important ;
+  z-index: 999 !important;
+}
+.react-dropdown-select{
+  background-color: rgb(from var(--primaryColor) r g b / 0.1);
+}
+.darkMode .react-dropdown-select{
+  background-color: rgb(from white r g b / 0.3);
+}
+
+::placeholder{
+  color: var(--fg) !important;
+}
+input{
+  box-shadow: none;
+}
+
