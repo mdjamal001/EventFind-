@@ -8,14 +8,6 @@ import {
   AlertCircle,
   Edit,
   Trash2,
-} from "lucide-react";
-
-import BookingDetails from "../components/common/BookingDetails";
-
-import VolunteerApplications from "../components/common/VolunteerApplications";
-
-import { useParams, Link, useNavigate } from "react-router-dom";
-
 
 import { useEffect, useState, useRef } from "react";
 
@@ -58,88 +50,6 @@ function HostEventPage() {
   };
 
 
-  /* =========================================================
-     STATES
-  ========================================================= */
-
-  const [title, settitle] = useState("title");
-
-  const [totaltickets, settotaltickets] = useState(0);
-
-  const [bookedtickets, setbookedtickets] = useState(0);
-
-  const [ticketprice, setticketprice] = useState(0);
-
-  const [participantsCount, setParticipantsCount] = useState(0);
-
-  const [userdetails, setuserdetails] = useState([]);
-
-  const [volunteerApplications, setVolunteerApplications] = useState([]);
-
-  const [scannerOpen, setScannerOpen] = useState(false);
-
-  const [activeTab, setActiveTab] = useState("bookings");
-
-  const [popup, setPopup] = useState({
-    show: false,
-    type: "",
-    title: "",
-    message: "",
-  });
-
-  /* =========================================================
-     POPUP HELPERS
-  ========================================================= */
-
-  const showPopup = (type, title, message) => {
-    setPopup({
-      show: true,
-      type,
-      title,
-      message,
-    });
-  };
-
-  const closePopup = () => {
-    setPopup({
-      show: false,
-      type: "",
-      title: "",
-      message: "",
-    });
-  };
-
-  const getPopupIcon = () => {
-    if (popup.type === "success") {
-      return <CheckCircle size={70} className="text-green-600" />;
-    }
-
-    if (popup.type === "already") {
-      return <AlertCircle size={70} className="text-yellow-500" />;
-    }
-
-    return <XCircle size={70} className="text-red-600" />;
-  };
-
-  const getPopupButtonStyle = () => {
-    if (popup.type === "success") {
-      return "bg-green-600 hover:bg-green-700";
-    }
-
-    if (popup.type === "already") {
-      return "bg-yellow-500 hover:bg-yellow-600";
-    }
-
-    return "bg-red-600 hover:bg-red-700";
-  };
-
-  /* =========================================================
-     FETCH DASHBOARD DATA
-  ========================================================= */
-
-  const getData = async () => {
-    try {
-      const res = await fetchWithAuth(`/api/data/event/bookingdetails/${event_id}`);
 
       const data = await res.json();
 
@@ -390,24 +300,6 @@ function HostEventPage() {
               Edit Event
             </button>
           </Link>
-
-          <button
-            onClick={openScanner}
-            className="px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 flex gap-2 items-center"
-          >
-            <ScanQrCode size={20} />
-            Scan QR
-          </button>
-
-          <button
-            onClick={handleDeleteEvent}
-            className="px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700 flex gap-2 items-center ml-auto"
-          >
-            <Trash2 size={18} />
-            Delete Event
-          </button>
-        </div>
-
 
         {/* QR SCANNER */}
 

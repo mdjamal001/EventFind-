@@ -15,40 +15,6 @@ const NavBar = ({ className = "", onToggleSidebar }) => {
   const [iconName, changeIconName] = useState(<Sun />);
   const navigate = useNavigate();
 
-  const changeTheme = () => {
-    toggleTheme();
-    changeThemeName(themeName === "light" ? "dark" : "light");
-    changeIconName(themeName === "light" ? <Moon /> : <Sun />);
-  };
-  return (
-    <div
-      id="bar"
-      className={`fixed top-0 left-0 w-full z-999 ${className} bg-(--bg)`}
-    >
-      <div
-        id="MainBar"
-        className="flex items-center w-19/20 h-20 ml-auto mr-auto border-b-gray-300 border-b"
-      >
-        <div className="flex items-center">
-          <button
-            onClick={onToggleSidebar}
-            className="md:hidden p-2 mr-2 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-xl transition cursor-pointer"
-            aria-label="Toggle menu"
-          >
-            <Menu size={24} />
-          </button>
-          <img
-            src="/eventlogo.png"
-            alt="EventFind logo"
-            className="hidden md:block h-12 w-auto object-contain"
-          />
-        </div>
-
-        <div
-          id="searchBox"
-          className="flex pl-4 mx-22 items-center flex-1 md:w-6/10 rounded-xl h-10 ml-2 md:ml-8 justify-between bg-(--secondaryColor)/50"
-        >
-
           <input
             type="text"
             placeholder="Search"
@@ -112,10 +78,5 @@ const NavBar = ({ className = "", onToggleSidebar }) => {
           </div>
         </div>
 
-
-      </div>
-    </div>
-  );
-};
 
 export default NavBar;

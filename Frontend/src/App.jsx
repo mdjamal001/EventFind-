@@ -17,25 +17,6 @@ import { ProtectedRoute } from "./components/common/ProtectedRoute";
 import HostEventPage from "./pages/HostEventPage";
 import ProfilePage from "./pages/ProfilePage";
 import EditEventPage from "./pages/EditEventPage";
-
-const App = () => {
-  return (
-    <PageProvider>
-      <ThemeProvider>
-        <BrowserRouter>
-          <ScrollToTop />
-
-          <Routes>
-            <Route element={<Layout />}>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/u/:username" element={<ProfilePage />} />
-              <Route path="/events/event/:id" element={<EventPage />} />
-              <Route path="/hostevents/event/:id" element={<HostEventPage />} />
-
-              <Route element={<ProtectedRoute />}>
-                <Route path="/history" element={<HistoryPage />} />
-                <Route path="/hostnew" element={<HostNewPage />} />
-                <Route path="/hostevents/edit/:id" element={<EditEventPage />} />
                 <Route path="/myevents" element={<MyEvents />} />
                 <Route path="/bookEvent/:id" element={<BookingPage />} />
                 <Route

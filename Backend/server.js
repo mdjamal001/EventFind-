@@ -29,23 +29,6 @@ try {
   console.log("DNS configuration notice:", e.message);
 }
 
-const app = express();
-app.use(cors());
-app.use(express.json());
-const port = 5000;
-
-const dbUrl = process.env.DATABASE_URL || "mongodb://127.0.0.1:27017/eventfind";
-
-mongoose
-  .connect(dbUrl, {
-    serverSelectionTimeoutMS: 10000,
-  })
-  .then(() => console.log("Db connected to: " + dbUrl.split("@").pop()))
-  .catch((err) => {
-    console.error("MongoDB Connection Error:", err.message);
-    console.log("Tip: Check internet connection or MongoDB Atlas Network Access whitelist (0.0.0.0/0)");
-  });
-
 //middleware that logs info
 app.use(logInfo);
 //Routes to the matching route-prefix

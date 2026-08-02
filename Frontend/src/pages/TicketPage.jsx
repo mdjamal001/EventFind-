@@ -78,11 +78,10 @@ const TicketPage = () => {
             <p className="font-semibold">
               Status :{" "}
               <span
-                className={`px-3 py-1 rounded-full text-xl font-medium ${
-                  ticketData.status === "participated"
+                className={`px-3 py-1 rounded-full text-xl font-medium ${ticketData.status === "participated"
                     ? "bg-green-100 text-green-700"
                     : "bg-yellow-100 text-yellow-700"
-                }`}
+                  }`}
               >
                 {ticketData.status}
               </span>
@@ -91,8 +90,8 @@ const TicketPage = () => {
               Booked At :{" "}
               {ticketData.createdAt
                 ? ticketData.createdAt.slice(0, 10) +
-                  ", " +
-                  ticketData.createdAt.slice(11, 19)
+                ", " +
+                ticketData.createdAt.slice(11, 19)
                 : "NA"}
             </p>
           </div>

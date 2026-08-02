@@ -19,61 +19,6 @@ import { useEffect, useState } from "react";
 import { Oval } from "react-loader-spinner";
 import { fetchWithAuth } from "../utils/api";
 
-const InfoRow = ({ icon: Icon, value }) => (
-  <div className="flex items-center gap-3 border-b border-zinc-100 py-3 last:border-b-0">
-    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--secondaryColor)]">
-      <Icon className="h-4 w-4 text-[var(--primaryColor)]" />
-    </div>
-
-    <span className="text-sm text-zinc-700">{value}</span>
-  </div>
-);
-
-const InfoItem = ({ icon: Icon, label, value }) => (
-  <div className="flex items-start gap-3 rounded-2xl border border-zinc-200 bg-white p-4">
-    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--secondaryColor)]">
-      <Icon className="h-4 w-4 text-[var(--primaryColor)]" />
-    </div>
-
-    <div>
-      <p className="text-[11px] font-semibold uppercase tracking-wide text-zinc-500">
-        {label}
-      </p>
-
-      <p className="text-sm font-medium text-zinc-800">{value}</p>
-    </div>
-  </div>
-);
-
-const initials = (name = "") =>
-  name
-    .split(" ")
-    .slice(0, 2)
-    .map((w) => w[0])
-    .join("")
-    .toUpperCase() || "?";
-
-const EventPage = () => {
-  const params = useParams();
-  const id = params.id;
-
-  const [data, setData] = useState({});
-  const [eventCreator, setEventCreator] = useState({});
-  const [img, setImg] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [userRegistration, setUserRegistration] = useState(null);
-
-  const fetchRegistration = async () => {
-    try {
-      const token = localStorage.getItem("token");
-
-      if (!token) {
-        setUserRegistration(null);
-        return;
-      }
-
-      const res = await fetchWithAuth(`/userevent/check/${id}`);
-
       if (res.status === 404) {
         setUserRegistration(null);
         return;

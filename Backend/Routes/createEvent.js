@@ -239,4 +239,4 @@ router.put("/:id", authMiddleware, upload.single("coverImage"), async (req, res)
   }
 });
 
-export default router;
+export default router;

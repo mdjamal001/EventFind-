@@ -2,43 +2,6 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { fetchWithAuth } from "../utils/api";
 
-import { QRCodeCanvas } from "qrcode.react";
-
-import {
-  Calendar,
-  Clock,
-  Grid3x2,
-  Hourglass,
-  IndianRupee,
-  Languages,
-  MapPin,
-  TicketCheck,
-  User,
-  ShieldCheck,
-} from "lucide-react";
-
-import { Oval } from "react-loader-spinner";
-
-const RegistrationPage = () => {
-  const { registrationId } = useParams();
-
-  const [registrationData, setRegistrationData] = useState(null);
-
-  const [eventData, setEventData] = useState(null);
-
-  const [userData, setUserData] = useState(null);
-
-  const [loading, setLoading] = useState(true);
-
-  /* =====================================================
-     FETCH REGISTRATION
-  ===================================================== */
-
-  useEffect(() => {
-    const getRegistration = async () => {
-      try {
-        const res = await fetchWithAuth(`/userevent/registration/${registrationId}`);
-
         const data = await res.json();
 
         setRegistrationData(data.userEvent);

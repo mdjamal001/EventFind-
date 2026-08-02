@@ -1,18 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { fetchWithAuth } from "../../utils/api";
-
-function VolunteerApplications({ applications, eventId, refreshData }) {
-  /* =========================================================
-     APPROVE VOLUNTEER
-  ========================================================= */
-
-  const approveVolunteer = async (registrationId) => {
-    try {
-      const res = await fetchWithAuth(
-        `/userevent/volunteer/approve/${registrationId}`,
-        {
-          method: "PUT",
         },
       );
 
